@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinefolio — Filmmaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--bg2:#111;--fg:#f5f5f5;--mute:#929292;--accent:#ff4d00;--line:#222;--grain:.06;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.d{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;line-height:.88;letter-spacing:.01em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:var(--grain);
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:28px;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#loader.out{transform:translateY(-100%)}
+#pct{font-size:clamp(90px,22vw,320px);align-self:flex-end}
+#loader small{color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;mix-blend-mode:difference}
+.logo{font-size:28px}
+nav a{margin-left:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+nav a:hover{color:var(--accent)}
+#burger{display:none;background:none;border:0;color:#fff;font:inherit;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer}
+#menu{position:fixed;inset:0;background:var(--bg2);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:28px;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1)}
+#menu.open{clip-path:inset(0)}
+#menu a{font-size:15vw;display:block;padding:4px 0}
+#menu a:hover{color:var(--accent)}
+.hero{height:100vh;height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;overflow:hidden;background:var(--bg2)}
+.reel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#2a2a2a;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.reel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,#1a1a1a 119px 120px)}
+.reel span{position:relative;border:1px solid #2a2a2a;padding:10px 16px}
+.hero h1{font-size:clamp(64px,13.5vw,220px);position:relative}
+.hero h1 i{font-style:normal;color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px;position:relative}
+.row p{color:var(--mute);max-width:320px;font-size:15px;line-height:1.5}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--fg);padding:14px 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:none;color:var(--fg);cursor:pointer;transition:.3s}
+.btn.f,.btn:hover{background:var(--accent);border-color:var(--accent);color:#080808}
+.avail{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.avail b{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+section{padding:120px 28px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sh h2{font-size:clamp(48px,9vw,140px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px}
+.filters button{background:none;border:1px solid var(--line);color:var(--mute);padding:8px 14px;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.filters button.on,.filters button:hover{color:var(--fg);border-color:var(--accent)}
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.w{position:relative;display:block}
+.w .fr{background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#333;font-size:11px;letter-spacing:.25em;text-transform:uppercase;overflow:hidden;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.w:hover .fr{transform:scale(1.03)}
+.w h3{font-size:clamp(34px,5vw,80px);margin-top:14px;transition:color .3s}
+.w:hover h3{color:var(--accent)}
+.w small{color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.w.hide{display:none}
+.a{grid-column:1/-1}.a .fr{aspect-ratio:21/9}
+.b{grid-column:1/8}.b .fr{aspect-ratio:16/9}
+.c{grid-column:9/13;margin-top:90px}.c .fr{aspect-ratio:9/16}
+.e{grid-column:3/9}.e .fr{aspect-ratio:4/5}
+.about{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.about q{quotes:none;font-size:clamp(44px,6.5vw,110px);display:block}
+.about p{color:var(--mute);line-height:1.7;margin-bottom:20px;max-width:520px}
+.note{border-left:2px solid var(--accent);padding-left:14px;font-size:13px;color:var(--mute)}
+.contact{text-align:left}
+.contact h2{font-size:clamp(60px,14vw,230px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:60px;max-width:900px}
+form .full{grid-column:1/-1}
+label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:block}
+input,select,textarea{width:100%;background:none;border:0;border-bottom:1px solid #333;color:var(--fg);font:inherit;padding:10px 0;outline:none;border-radius:0}
+select option{background:#111}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+footer{padding:28px;color:var(--mute);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+#cur{position:fixed;width:14px;height:14px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:95;transition:width .25s,height .25s,margin .25s;margin:-7px 0 0 -7px;display:none}
+#cur.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+#modal{position:fixed;inset:0;background:#000;z-index:80;display:none;align-items:center;justify-content:center;padding:28px}
+#modal.open{display:flex}
+#modal .fr{width:min(1100px,100%);aspect-ratio:16/9;border:1px solid #222;display:flex;align-items:center;justify-content:center;color:#444;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px}
+#modal button{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:24px}
+@media(max-width:800px){
+nav{display:none}#burger{display:block}
+section{padding:80px 20px}.hero{padding:20px}header{padding:18px 20px}
+.works{gap:36px 0}.b,.c,.e{grid-column:1/-1;margin-top:0}.c .fr{aspect-ratio:4/5}
+.about,form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-color-scheme:light){:root[data-theme="auto"]{}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="loader"><small>Cinefolio — Demonstração</small><div id="pct" class="d">0</div></div>
+
+<header>
+<a href="#inicio" class="logo d">CINEFOLIO</a>
+<nav><a href="#inicio">Início</a><a href="#projetos">Projetos</a><a href="#fotografia">Fotografia</a><a href="#sobre">Sobre mim</a><a href="#bastidores">Bastidores</a><a href="#contato">Contato</a></nav>
+<button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div id="menu" aria-hidden="true">
+<a class="d" href="#inicio">Início</a><a class="d" href="#projetos">Projetos</a><a class="d" href="#fotografia">Fotografia</a><a class="d" href="#sobre">Sobre mim</a><a class="d" href="#bastidores">Bastidores</a><a class="d" href="#contato">Contato</a>
+</div>
+
+<main>
+<div class="hero" id="inicio">
+<div class="reel" id="reel"><span>Espaço do vídeo de showreel</span></div>
+<h1 class="d rv">Filmmaker.<br>Visual Storyteller.<br><i>Creative Mind.</i></h1>
+<div class="row">
+<p>Transformando ideias em experiências visuais.</p>
+<div class="avail"><b></b>Disponível para novos projetos</div>
+<div class="btns"><button class="btn f" id="playReel">Assistir Showreel</button><a class="btn" href="#projetos">Explorar Projetos</a></div>
+</div>
+</div>
+
+<section id="projetos">
+<div class="sh"><h2 class="d rv">Projetos<br>Selecionados</h2><p class="note">Projetos de demonstração. Substitua pelo seu trabalho real no painel.</p></div>
+<div class="filters" id="filters"></div>
+<div class="works" id="works"></div>
+</section>
+
+<section id="fotografia">
+<div class="sh"><h2 class="d rv">Fotografia</h2></div>
+<p class="note">A galeria com lightbox, zoom e coleções será conectada ao banco de dados na próxima etapa.</p>
+</section>
+
+<section class="about" id="sobre">
+<q class="d rv">Meu trabalho é transformar histórias em imagens que permanecem.</q>
+<div class="rv"><p>Texto de biografia de demonstração. Aqui entram sua trajetória, serviços, equipamentos, softwares de edição e localização, cada bloco podendo ser ativado ou desativado.</p><p class="note">Nenhum cliente, prêmio ou depoimento foi inventado. Todo o conteúdo é substituível.</p></div>
+</section>
+
+<section id="bastidores">
+<div class="sh"><h2 class="d rv">Bastidores</h2></div>
+<p class="note">Seção reservada para fotos, clipes verticais e making of organizados por produção.</p>
+</section>
+
+<section class="contact" id="contato">
+<h2 class="d rv">Vamos criar<br>algo incrível?</h2>
+<form id="f" novalidate>
+<div><label for="n">Nome</label><input id="n" required></div>
+<div><label for="e">Empresa</label><input id="e"></div>
+<div><label for="m">E-mail</label><input id="m" type="email" required></div>
+<div><label for="w">WhatsApp</label><input id="w" inputmode="tel"></div>
+<div><label for="t">Tipo de projeto</label><select id="t"><option>Filme</option><option>Institucional</option><option>Publicidade</option><option>Aftermovie</option><option>Drone</option></select></div>
+<div><label for="o">Orçamento estimado</label><input id="o"></div>
+<div class="full"><label for="g">Mensagem</label><textarea id="g" rows="3" required></textarea></div>
+<div class="full"><button class="btn f" type="submit">Enviar mensagem</button> <span id="fs" class="note" style="margin-left:12px"></span></div>
+</form>
+</section>
+</main>
+<footer><span>© Cinefolio — Demonstração</span><span>Instagram · Vimeo · YouTube · Behance · TikTok · WhatsApp</span></footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Showreel"><button class="btn" id="closeReel">Fechar (Esc)</button><div class="fr">Player de showreel (MP4, Vimeo ou YouTube) será ligado ao banco</div></div>
+
+<script>
+var P=[["Projeto Um","Filmes","Cliente demonstrativo","2025","a"],["Projeto Dois","Publicidade","Cliente demonstrativo","2025","b"],["Projeto Três","Aftermovies","Vertical 9:16","2024","c"],["Projeto Quatro","Drone","Cliente demonstrativo","2024","e"],["Projeto Cinco","Institucionais","Cliente demonstrativo","2024","b"]];
+var cats=["Todos","Filmes","Institucionais","Publicidade","Aftermovies","Fotografia","Drone","Edição de vídeo","Motion Design","VFX","Inteligência Artificial"];
+var W=document.getElementById("works"),F=document.getElementById("filters");
+P.forEach(function(p){var a=document.createElement("a");a.href="#projetos";a.className="w rv "+p[4];a.dataset.c=p[1];
+a.innerHTML='<div class="fr">Frame 16:9 · demonstração</div><h3 class="d"></h3><small></small>';
+a.querySelector("h3").textContent=p[0];a.querySelector("small").textContent=p[1]+" · "+p[2]+" · "+p[3];W.appendChild(a)});
+cats.forEach(function(c,i){var b=document.createElement("button");b.textContent=c;if(!i)b.className="on";
+b.onclick=function(){F.querySelectorAll("button").forEach(function(x){x.className=""});b.className="on";
+W.querySelectorAll(".w").forEach(function(w){w.classList.toggle("hide",c!=="Todos"&&w.dataset.c!==c)})};F.appendChild(b)});
+
+var ld=document.getElementById("loader"),pc=document.getElementById("pct"),v=0,done=false;
+function setP(x){v=Math.max(v,x);pc.textContent=Math.round(v)}
+var t=setInterval(function(){if(!done&&v<90)setP(v+2)},40);
+function fin(){done=true;clearInterval(t);var i=setInterval(function(){setP(v+4);if(v>=100){clearInterval(i);setP(100);setTimeout(function(){ld.classList.add("out");document.querySelectorAll(".hero .rv").forEach(function(e){e.classList.add("in")})},150)}},16)}
+(document.fonts&&document.fonts.ready?Promise.all([document.fonts.ready,new Promise(function(r){if(document.readyState==="complete")r();else addEventListener("load",r)})]):Promise.resolve()).then(fin,fin);
+setTimeout(fin,4000);
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+
+var bg=document.getElementById("burger"),mn=document.getElementById("menu");
+function tog(o){mn.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);mn.setAttribute("aria-hidden",!o);bg.textContent=o?"Fechar":"Menu"}
+bg.onclick=function(){tog(!mn.classList.contains("open"))};
+mn.querySelectorAll("a").forEach(function(a){a.onclick=function(){tog(false)}});
+
+var md=document.getElementById("modal");
+function op(o){md.classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
+document.getElementById("playReel").onclick=function(){op(true)};
+document.getElementById("closeReel").onclick=function(){op(false)};
+addEventListener("keydown",function(e){if(e.key==="Escape"){op(false);tog(false)}});
+
+var cu=document.getElementById("cur");
+addEventListener("mousemove",function(e){cu.style.left=e.clientX+"px";cu.style.top=e.clientY+"px"});
+document.querySelectorAll("a,button,.w").forEach(function(e){e.addEventListener("mouseenter",function(){cu.classList.add("big")});e.addEventListener("mouseleave",function(){cu.classList.remove("big")})});
+
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,rl=document.getElementById("reel");
+if(!rm)addEventListener("scroll",function(){rl.style.transform="translateY("+Math.min(scrollY*.25,200)+"px)"},{passive:true});
+
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var s=document.getElementById("fs"),ok=this.n.value.trim()&&/^\S+@\S+\.\S+$/.test(this.m.value)&&this.g.value.trim();
+s.textContent=ok?"Validado. O envio real depende do backend, que ainda não está conectado.":"Preencha nome, e-mail válido e mensagem."};
+</script>
+</body>
+</html>
